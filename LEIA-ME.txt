@@ -108,4 +108,5 @@ O conversor considera letras, numeros, espaco, Shift e Caps Lock. Tab e exibido
 como [Tab]. O Backspace e exibido como [Backspace], preservando o texto ja
 capturado. Ctrl e Alt sao exibidos como [Ctrl] e [Alt]; combinacoes como Ctrl+W
 aparecem como [Ctrl+w]. Enter aparece como [Enter], seguido da quebra de linha.
-Outras teclas especiais podem aparecer apenas como scan codes no ETL.
+As teclas Windows sao exibidas como [LWin] e [RWin], e o menu de contexto como
+[Menu]. Outras teclas especiais podem aparecer apenas como scan codes no ETL.
