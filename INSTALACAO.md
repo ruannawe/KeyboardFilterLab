@@ -76,8 +76,8 @@ Nesta máquina, o comando completo é:
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Users\defaultuser0\prj\KeyboardFilterLab\Decode-KeyboardInput.ps1" `
-  -EtlPath "C:\Users\defaultuser0\prj\KeyboardFilterLab\KeyboardFilterLabFinal_000001.etl" `
-  -OutputTextPath "C:\Users\defaultuser0\prj\KeyboardFilterLab\TextoCapturado.txt"
+  -EtlPath "C:\ProgramData\KeyboardFilterLab\KeyboardFilterLab_000001.etl" `
+  -OutputTextPath "C:\ProgramData\KeyboardFilterLab\TextoCapturado.txt"
 ```
 
 Em outra máquina, substitua `C:\Users\defaultuser0\prj\KeyboardFilterLab` pela pasta onde o pacote foi extraído e informe o nome real do ETL gerado pelo `logman`.
