@@ -1,0 +1,81 @@
+KEYBOARD FILTER LABORATORY
+==========================
+
+CONTEUDO DO PACOTE
+------------------
+KeyboardFilterLab.sys  Driver de filtro de teclado.
+KeyboardFilterLab.inf  Configuracao de instalacao e remocao.
+KeyboardFilterLab.cat  Catalogo de assinatura do driver.
+instalar.cmd           Instalador com elevacao administrativa.
+instalar.ps1           Logica de instalacao com rollback e filtros preservados.
+desinstalar.cmd        Removedor com elevacao administrativa.
+desinstalar.ps1        Logica de remocao seletiva do filtro e do servico.
+
+INSTALACAO
+----------
+1. Copie a pasta completa para a maquina Windows de destino.
+2. Execute instalar.cmd como administrador.
+3. Confirme a reinicializacao quando estiver preparado.
+
+O instalador salva o estado anterior de UpperFilters no arquivo
+UpperFilters-antes-da-instalacao.txt. Os demais filtros, incluindo
+kbdclass, devem ser preservados.
+
+DESINSTALACAO
+-------------
+1. Execute desinstalar.cmd como administrador.
+2. Reinicie o Windows.
+
+O removedor utiliza a secao DefaultUninstall do INF, que remove somente
+KeyboardFilterLab da lista UpperFilters.
+
+DIAGNOSTICO WPP
+---------------
+A captura e opcional e so ocorre durante uma sessao autorizada.
+
+logman create trace KeyboardFilterLab -p {a1d09466-3cc4-4df2-aef8-709d45c719ee} 0x2 0x5 -o KeyboardFilterLab.etl -f bincirc -max 16
+logman start KeyboardFilterLab
+
+Para encerrar:
+
+logman stop KeyboardFilterLab
+logman delete KeyboardFilterLab
+
+RECUPERACAO
+-----------
+Se for necessario editar o registro offline, remova somente a entrada
+KeyboardFilterLab do valor UpperFilters em:
+
+HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E96B-E325-11CE-BFC1-08002BE10318}
+
+Preserve kbdclass e todos os outros filtros. Apagar somente o arquivo .sys
+nao remove o filtro da configuracao do Windows.
+
+CAPTURA E CONVERSAO DE TECLAS
+-----------------------------
+O arquivo ETL contem scan codes, flags, UnitId e timestamps. Ele nao contem
+o texto pronto. O conversor Decode-KeyboardInput.ps1 decodifica o ETL usando
+o KeyboardFilterLab.pdb incluido no pacote e converte os scan codes para texto.
+
+1. Inicie uma sessao de captura em um terminal elevado:
+
+logman create trace KeyboardFilterLab -p "{a1d09466-3cc4-4df2-aef8-709d45c719ee}" 0xffffffff 0xff -o KeyboardFilterLab.etl -f bincirc -max 16
+logman start KeyboardFilterLab
+
+2. Digite uma sequencia curta e encerre a sessao:
+
+logman stop KeyboardFilterLab
+logman delete KeyboardFilterLab
+
+O logman pode acrescentar _000001 ao nome do arquivo. Se KeyboardFilterLab.etl
+ja existir, escolha outro nome ou apague o arquivo anterior antes de iniciar.
+
+3. Converta a captura para texto:
+
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "Decode-KeyboardInput.ps1" -EtlPath "KeyboardFilterLab_000001.etl" -OutputTextPath "TextoCapturado.txt"
+
+Use caminhos absolutos quando os arquivos estiverem em outra pasta. O PDB e o
+conversor devem permanecer no mesmo diretorio do script.
+
+O conversor considera letras, numeros, espaco, Enter, Tab, Backspace, Shift e
+Caps Lock. Outras teclas especiais podem aparecer apenas como scan codes no ETL.

@@ -1,0 +1,53 @@
+[Version]
+Signature="$WINDOWS NT$"
+Class=Keyboard
+ClassGuid={4D36E96B-E325-11CE-BFC1-08002BE10318}
+Provider=%ProviderName%
+DriverVer=12/20/2026,1.1.0.0
+CatalogFile=KeyboardFilterLab.cat
+PnpLockdown=1
+
+[SourceDisksNames]
+1=%DiskName%,,,""
+
+[SourceDisksFiles]
+KeyboardFilterLab.sys=1
+
+[DestinationDirs]
+DriverCopyFiles=12
+
+[DriverCopyFiles]
+KeyboardFilterLab.sys
+
+[DefaultInstall]
+CopyFiles=DriverCopyFiles
+AddReg=UpperFilters.AddReg
+
+[DefaultInstall.Services]
+AddService=KeyboardFilterLab,,KeyboardFilterLab.Service
+
+[DefaultUninstall]
+LegacyUninstall=1
+DelFiles=DriverCopyFiles
+DelReg=UpperFilters.DelReg
+
+[DefaultUninstall.Services]
+DelService=KeyboardFilterLab,0x00000200
+
+[KeyboardFilterLab.Service]
+DisplayName=%ServiceName%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%12%\KeyboardFilterLab.sys
+
+[UpperFilters.AddReg]
+HKLM,"SYSTEM\CurrentControlSet\Control\Class\{4D36E96B-E325-11CE-BFC1-08002BE10318}",UpperFilters,0x00010008,"KeyboardFilterLab"
+
+[UpperFilters.DelReg]
+HKLM,"SYSTEM\CurrentControlSet\Control\Class\{4D36E96B-E325-11CE-BFC1-08002BE10318}",UpperFilters,0x00018002,"KeyboardFilterLab"
+
+[Strings]
+ProviderName="Keyboard Filter Laboratory"
+ServiceName="Keyboard Filter Laboratory"
+DiskName="Keyboard Filter Laboratory Installation Disk"

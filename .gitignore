@@ -1,0 +1,11 @@
+x64/
+ARM64/
+pacote/
+pacote-arm64/
+*.etl
+TextoCapturado.txt
+KeyboardFilterLab-eventos.txt*
+KeyboardFilterLabOrder-eventos.txt*
+UpperFilters-original.txt
+SmartAppControl-antes.txt
+PROMPT_*.md
