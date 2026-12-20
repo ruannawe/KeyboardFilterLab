@@ -51,6 +51,23 @@ HKLM\SYSTEM\CurrentControlSet\Control\Class\{4D36E96B-E325-11CE-BFC1-08002BE1031
 Preserve kbdclass e todos os outros filtros. Apagar somente o arquivo .sys
 nao remove o filtro da configuracao do Windows.
 
+CAPTURA AUTOMATICA
+------------------
+A instalacao cria a tarefa KeyboardFilterLabCapture, executada como SYSTEM em
+cada boot. Ela inicia a captura automaticamente e grava um novo ETL com timestamp
+em C:\ProgramData\KeyboardFilterLab.
+
+Para interromper manualmente:
+
+logman stop KeyboardFilterLab
+logman delete KeyboardFilterLab
+
+Para reiniciar a tarefa:
+
+schtasks /Run /TN KeyboardFilterLabCapture
+
+A desinstalacao remove a tarefa e encerra a sessao WPP.
+
 CAPTURA E CONVERSAO DE TECLAS
 -----------------------------
 O arquivo ETL contem scan codes, flags, UnitId e timestamps. Ele nao contem

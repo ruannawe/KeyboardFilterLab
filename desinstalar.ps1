@@ -12,6 +12,10 @@ if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administra
     throw 'Execute este removedor como administrador.'
 }
 
+& schtasks.exe /Delete /TN KeyboardFilterLabCapture /F 2>$null | Out-Null
+& logman.exe stop KeyboardFilterLab 2>$null | Out-Null
+& logman.exe delete KeyboardFilterLab 2>$null | Out-Null
+
 $classKeyObject = Get-Item -LiteralPath $classKey -ErrorAction Stop
 if ($classKeyObject.GetValueKind('UpperFilters') -ne [Microsoft.Win32.RegistryValueKind]::MultiString) {
     throw 'UpperFilters nao possui o tipo REG_MULTI_SZ.'

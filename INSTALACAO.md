@@ -23,6 +23,25 @@ Use o pacote correspondente à arquitetura do Windows, não necessariamente ao p
 
 O instalador preserva `kbdclass` e os demais filtros existentes. Se a inicialização do driver for bloqueada pela política de assinatura, o instalador interrompe o processo sem alterar `UpperFilters`.
 
+## Captura automática
+
+A instalação também cria a tarefa agendada **KeyboardFilterLabCapture**, executada como `SYSTEM` em cada boot. Ela inicia a captura automaticamente e cria um novo ETL com timestamp em `C:\ProgramData\KeyboardFilterLab`.
+
+Para interromper a captura manualmente:
+
+```bat
+logman stop KeyboardFilterLab
+logman delete KeyboardFilterLab
+```
+
+Para reiniciar a captura automaticamente agendada:
+
+```bat
+schtasks /Run /TN KeyboardFilterLabCapture
+```
+
+A desinstalação remove a tarefa e encerra a sessão WPP.
+
 ## Captura de teclado
 
 Abra um terminal como administrador e execute:

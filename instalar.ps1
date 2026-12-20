@@ -87,6 +87,21 @@ try {
         throw 'A criacao do servico nao foi confirmada.'
     }
 
+    $captureTask = Join-Path $PSScriptRoot 'capturar.cmd'
+    if (-not (Test-Path -LiteralPath $captureTask -PathType Leaf)) {
+        throw 'capturar.cmd nao foi encontrado no pacote.'
+    }
+    Write-Host 'Agendando captura automatica como SYSTEM em todos os boots...'
+    $taskAction = '"{0}"' -f $captureTask
+    & schtasks.exe /Create /TN KeyboardFilterLabCapture /SC ONSTART /RU SYSTEM /RL HIGHEST /TR $taskAction /F | Out-Host
+    if ($LASTEXITCODE -ne 0) {
+        throw "Agendamento da captura retornou codigo $LASTEXITCODE."
+    }
+    & schtasks.exe /Run /TN KeyboardFilterLabCapture | Out-Host
+    if ($LASTEXITCODE -ne 0) {
+        throw "Inicio da captura agendada retornou codigo $LASTEXITCODE."
+    }
+
     Write-Host 'Instalacao concluida. Reinicie o Windows para carregar o driver.' -ForegroundColor Green
 }
 catch {
