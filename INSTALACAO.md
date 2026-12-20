@@ -46,7 +46,7 @@ O `logman` pode acrescentar `_000001` ao nome do arquivo. Se o ETL já existir, 
 Na mesma pasta dos arquivos extraídos, execute:
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "Decode-KeyboardInput.ps1" -EtlPath "KeyboardFilterLab_000001.etl" -OutputTextPath "TextoCapturado.txt"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Users\defaultuser0\prj\KeyboardFilterLab\Decode-KeyboardInput.ps1" -EtlPath "C:\Users\defaultuser0\prj\KeyboardFilterLab\KeyboardFilterLabFinal_000001.etl" -OutputTextPath "C:\Users\defaultuser0\prj\KeyboardFilterLab\TextoCapturado.txt"
 ```
 
 Use caminhos absolutos quando os arquivos estiverem em outra pasta. O `Decode-KeyboardInput.ps1` usa o `KeyboardFilterLab.pdb` incluído no pacote para decodificar os eventos. Substitua os caminhos de exemplo pelo caminho real do ETL gerado pelo `logman`.

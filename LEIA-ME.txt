@@ -72,7 +72,7 @@ ja existir, escolha outro nome ou apague o arquivo anterior antes de iniciar.
 
 3. Converta a captura para texto:
 
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "Decode-KeyboardInput.ps1" -EtlPath "KeyboardFilterLab_000001.etl" -OutputTextPath "TextoCapturado.txt"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Users\defaultuser0\prj\KeyboardFilterLab\Decode-KeyboardInput.ps1" -EtlPath "C:\Users\defaultuser0\prj\KeyboardFilterLab\KeyboardFilterLabFinal_000001.etl" -OutputTextPath "C:\Users\defaultuser0\prj\KeyboardFilterLab\TextoCapturado.txt"
 
 Use caminhos absolutos quando os arquivos estiverem em outra pasta. O PDB e o
 conversor devem permanecer no mesmo diretorio do script. Substitua os caminhos
