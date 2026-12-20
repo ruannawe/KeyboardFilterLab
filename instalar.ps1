@@ -45,8 +45,20 @@ if ($driverExisted) {
 }
 
 try {
-    Write-Host 'Instalando o arquivo do driver...'
-    Copy-Item -LiteralPath $sourceDriver -Destination $targetDriver -Force
+    $needsCopy = $true
+    if ($driverExisted) {
+        $sourceHash = (Get-FileHash -LiteralPath $sourceDriver -Algorithm SHA256).Hash
+        $targetHash = (Get-FileHash -LiteralPath $targetDriver -Algorithm SHA256).Hash
+        $needsCopy = $sourceHash -ne $targetHash
+    }
+
+    if ($needsCopy) {
+        Write-Host 'Instalando o arquivo do driver...'
+        Copy-Item -LiteralPath $sourceDriver -Destination $targetDriver -Force
+    }
+    else {
+        Write-Host 'O arquivo do driver ja esta atualizado.'
+    }
 
     if (-not $serviceExisted) {
         Write-Host 'Criando o servico do driver...'
