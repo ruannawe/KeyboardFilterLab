@@ -10,13 +10,6 @@ $ErrorActionPreference = 'Stop'
 $traceFmt = 'C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64\tracefmt.exe'
 $decodedPath = Join-Path $env:TEMP "KeyboardFilterLab-decoded-$PID.txt"
 
-if (-not (Test-Path -LiteralPath $EtlPath -PathType Leaf)) {
-    throw "Arquivo ETL nao encontrado: $EtlPath"
-}
-if (-not (Test-Path -LiteralPath $PdbPath -PathType Leaf)) {
-    throw "Arquivo PDB nao encontrado: $PdbPath"
-}
-
 if ([string]::IsNullOrWhiteSpace($PdbPath)) {
     if ([string]::IsNullOrWhiteSpace($PSScriptRoot)) {
         $PdbPath = 'C:\Users\defaultuser0\prj\KeyboardFilterLab\x64\Release\KeyboardFilterLab.pdb'
@@ -31,6 +24,13 @@ if (-not (Test-Path -LiteralPath $PdbPath -PathType Leaf)) {
     if (Test-Path -LiteralPath $buildPdb -PathType Leaf) {
         $PdbPath = $buildPdb
     }
+}
+
+if (-not (Test-Path -LiteralPath $EtlPath -PathType Leaf)) {
+    throw "Arquivo ETL nao encontrado: $EtlPath"
+}
+if (-not (Test-Path -LiteralPath $PdbPath -PathType Leaf)) {
+    throw "Arquivo PDB nao encontrado: $PdbPath"
 }
 
 & $traceFmt $EtlPath -pdb $PdbPath -o $decodedPath | Out-Host
