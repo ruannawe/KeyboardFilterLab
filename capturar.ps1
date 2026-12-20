@@ -10,8 +10,12 @@ New-Item -ItemType Directory -Path $directory -Force | Out-Null
 & logman.exe delete KeyboardFilterLab 2>$null | Out-Null
 
 $etl = Join-Path $directory 'KeyboardFilterLab.etl'
+$indexedEtl = Join-Path $directory 'KeyboardFilterLab_000001.etl'
 if (Test-Path -LiteralPath $etl -PathType Leaf) {
     Remove-Item -LiteralPath $etl -Force
+}
+if (Test-Path -LiteralPath $indexedEtl -PathType Leaf) {
+    Remove-Item -LiteralPath $indexedEtl -Force
 }
 
 & logman.exe create trace KeyboardFilterLab -p $provider 0xffffffff 0xff -o $etl -f bincirc -max 16 -ft 1
