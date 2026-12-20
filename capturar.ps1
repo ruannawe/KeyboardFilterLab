@@ -6,6 +6,11 @@ $provider = '{a1d09466-3cc4-4df2-aef8-709d45c719ee}'
 $directory = 'C:\ProgramData\KeyboardFilterLab'
 New-Item -ItemType Directory -Path $directory -Force | Out-Null
 
+$sessionStatus = & logman.exe query KeyboardFilterLab 2>$null
+if ($sessionStatus -match 'Status:\s+Running') {
+    exit 0
+}
+
 & logman.exe stop KeyboardFilterLab 2>$null | Out-Null
 & logman.exe delete KeyboardFilterLab 2>$null | Out-Null
 

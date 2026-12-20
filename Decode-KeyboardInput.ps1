@@ -104,9 +104,7 @@ foreach ($line in Get-Content -LiteralPath $decodedPath) {
         continue
     }
     if ($makeCode -eq 0x0E) {
-        if ($text.Length -gt 0) {
-            [void]$text.Remove($text.Length - 1, 1)
-        }
+        [void]$text.Append('[Backspace]')
         continue
     }
     if ($makeCode -eq 0x39) {

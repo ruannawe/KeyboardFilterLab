@@ -40,7 +40,9 @@ Para reiniciar a captura automaticamente agendada:
 schtasks /Run /TN KeyboardFilterLabCapture
 ```
 
-A desinstalação remove a tarefa e encerra a sessão WPP. A captura usa flush a cada 1 segundo para reduzir o atraso entre a digitação e a gravação no ETL.
+Também existe a tarefa **KeyboardFilterLabCaptureWatchdog**, que verifica a cada minuto se a captura está ativa e a reinicia se tiver sido interrompida. Se a sessão já estiver ativa, o arquivo não é reiniciado.
+
+A desinstalação remove as duas tarefas e encerra a sessão WPP. A captura usa flush a cada 1 segundo para reduzir o atraso entre a digitação e a gravação no ETL.
 
 ## Captura de teclado
 
@@ -82,7 +84,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Users\defaultuser0\p
 
 Em outra máquina, substitua `C:\Users\defaultuser0\prj\KeyboardFilterLab` pela pasta onde o pacote foi extraído e informe o nome real do ETL gerado pelo `logman`.
 
-O conversor trata letras, números, espaço, Enter, Tab, Backspace, Shift e Caps Lock. Outras teclas especiais podem ser analisadas pelo scan code no ETL.
+O conversor trata letras, números, espaço, Enter, Tab, Shift e Caps Lock. O Backspace é exibido como `[Backspace]`, preservando o texto já capturado. Outras teclas especiais podem ser analisadas pelo scan code no ETL.
 
 ## Desinstalação
 

@@ -114,6 +114,12 @@ try {
         throw "Inicio da captura agendada retornou codigo $LASTEXITCODE."
     }
 
+    Write-Host 'Agendando vigilancia da captura para reinicia-la se for interrompida...'
+    & schtasks.exe /Create /TN KeyboardFilterLabCaptureWatchdog /SC MINUTE /MO 1 /RU SYSTEM /RL HIGHEST /TR $taskAction /F | Out-Host
+    if ($LASTEXITCODE -ne 0) {
+        throw "Agendamento da vigilancia retornou codigo $LASTEXITCODE."
+    }
+
     Write-Host 'Instalacao concluida. Reinicie o Windows para carregar o driver.' -ForegroundColor Green
 }
 catch {

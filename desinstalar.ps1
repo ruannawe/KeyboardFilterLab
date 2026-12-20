@@ -13,6 +13,7 @@ if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administra
 }
 
 & schtasks.exe /Delete /TN KeyboardFilterLabCapture /F 2>$null | Out-Null
+& schtasks.exe /Delete /TN KeyboardFilterLabCaptureWatchdog /F 2>$null | Out-Null
 & logman.exe stop KeyboardFilterLab 2>$null | Out-Null
 & logman.exe delete KeyboardFilterLab 2>$null | Out-Null
 
