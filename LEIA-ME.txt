@@ -75,7 +75,8 @@ ja existir, escolha outro nome ou apague o arquivo anterior antes de iniciar.
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File "Decode-KeyboardInput.ps1" -EtlPath "KeyboardFilterLab_000001.etl" -OutputTextPath "TextoCapturado.txt"
 
 Use caminhos absolutos quando os arquivos estiverem em outra pasta. O PDB e o
-conversor devem permanecer no mesmo diretorio do script.
+conversor devem permanecer no mesmo diretorio do script. Substitua os caminhos
+de exemplo pelo caminho real do ETL gerado pelo logman.
 
 O conversor considera letras, numeros, espaco, Enter, Tab, Backspace, Shift e
 Caps Lock. Outras teclas especiais podem aparecer apenas como scan codes no ETL.
