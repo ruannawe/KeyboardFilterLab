@@ -85,10 +85,16 @@ foreach ($line in Get-Content -LiteralPath $decodedPath) {
         continue
     }
     if ($makeCode -eq 0x1D) {
+        if (-not $isRelease) {
+            [void]$text.Append('[Ctrl]')
+        }
         $ctrlDown = -not $isRelease
         continue
     }
     if ($makeCode -eq 0x38) {
+        if (-not $isRelease) {
+            [void]$text.Append('[Alt]')
+        }
         $altDown = -not $isRelease
         continue
     }
@@ -96,6 +102,7 @@ foreach ($line in Get-Content -LiteralPath $decodedPath) {
         continue
     }
     if ($makeCode -eq 0x1C) {
+        [void]$text.Append('[Enter]')
         [void]$text.AppendLine()
         continue
     }
@@ -111,23 +118,28 @@ foreach ($line in Get-Content -LiteralPath $decodedPath) {
         [void]$text.Append(' ')
         continue
     }
-    if ($ctrlDown -or $altDown) {
-        continue
-    }
     if (-not $keyMap.ContainsKey($makeCode)) {
         continue
     }
 
     $key = $keyMap[$makeCode]
+    $keyText = $key
     if ($shiftDown -and $shiftedMap.ContainsKey($makeCode)) {
-        [void]$text.Append($shiftedMap[$makeCode])
+        $keyText = $shiftedMap[$makeCode]
     }
     elseif ($key.Length -eq 1 -and $key -match '^[a-z]$') {
         $uppercase = $shiftDown -xor $capsLock
-        [void]$text.Append($(if ($uppercase) { $key.ToUpperInvariant() } else { $key }))
+        $keyText = $(if ($uppercase) { $key.ToUpperInvariant() } else { $key })
+    }
+
+    if ($ctrlDown) {
+        [void]$text.Append("[Ctrl+$keyText]")
+    }
+    elseif ($altDown) {
+        [void]$text.Append("[Alt+$keyText]")
     }
     else {
-        [void]$text.Append($key)
+        [void]$text.Append($keyText)
     }
 }
 

@@ -84,7 +84,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Users\defaultuser0\p
 
 Em outra máquina, substitua `C:\Users\defaultuser0\prj\KeyboardFilterLab` pela pasta onde o pacote foi extraído e informe o nome real do ETL gerado pelo `logman`.
 
-O conversor trata letras, números, espaço, Enter, Tab, Shift e Caps Lock. O Backspace é exibido como `[Backspace]`, preservando o texto já capturado. Outras teclas especiais podem ser analisadas pelo scan code no ETL.
+O conversor trata letras, números, espaço, Tab, Shift e Caps Lock. O Backspace é exibido como `[Backspace]`, preservando o texto já capturado. Ctrl e Alt são exibidos como `[Ctrl]` e `[Alt]`; combinações como Ctrl+W aparecem como `[Ctrl+w]`. Enter aparece como `[Enter]`, seguido da quebra de linha. Outras teclas especiais podem ser analisadas pelo scan code no ETL.
 
 ## Desinstalação
 

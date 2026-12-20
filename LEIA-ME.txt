@@ -104,6 +104,8 @@ Exemplo completo validado nesta maquina:
 
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Users\defaultuser0\prj\KeyboardFilterLab\Decode-KeyboardInput.ps1" -EtlPath "C:\ProgramData\KeyboardFilterLab\KeyboardFilterLab_000001.etl" -OutputTextPath "C:\ProgramData\KeyboardFilterLab\TextoCapturado.txt"
 
-O conversor considera letras, numeros, espaco, Enter, Tab, Shift e Caps Lock.
-O Backspace e exibido como [Backspace], preservando o texto ja capturado. Outras
-teclas especiais podem aparecer apenas como scan codes no ETL.
+O conversor considera letras, numeros, espaco, Tab, Shift e Caps Lock. O Backspace
+e exibido como [Backspace], preservando o texto ja capturado. Ctrl e Alt sao
+exibidos como [Ctrl] e [Alt]; combinacoes como Ctrl+W aparecem como [Ctrl+w].
+Enter aparece como [Enter], seguido da quebra de linha. Outras teclas especiais
+podem aparecer apenas como scan codes no ETL.
