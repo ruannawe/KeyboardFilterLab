@@ -12,7 +12,7 @@ New-Item -ItemType Directory -Path $directory -Force | Out-Null
 $timestamp = Get-Date -Format 'yyyyMMdd-HHmmss'
 $etl = Join-Path $directory "Captura-$timestamp.etl"
 
-& logman.exe create trace KeyboardFilterLab -p $provider 0xffffffff 0xff -o $etl -f bincirc -max 16
+& logman.exe create trace KeyboardFilterLab -p $provider 0xffffffff 0xff -o $etl -f bincirc -max 16 -ft 1
 if ($LASTEXITCODE -ne 0) {
     throw "logman create retornou codigo $LASTEXITCODE."
 }

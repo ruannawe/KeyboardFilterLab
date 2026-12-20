@@ -40,7 +40,7 @@ Para reiniciar a captura automaticamente agendada:
 schtasks /Run /TN KeyboardFilterLabCapture
 ```
 
-A desinstalação remove a tarefa e encerra a sessão WPP.
+A desinstalação remove a tarefa e encerra a sessão WPP. A captura usa flush a cada 1 segundo para reduzir o atraso entre a digitação e a gravação no ETL.
 
 ## Captura de teclado
 
