@@ -54,8 +54,9 @@ nao remove o filtro da configuracao do Windows.
 CAPTURA AUTOMATICA
 ------------------
 A instalacao cria a tarefa KeyboardFilterLabCapture, executada como SYSTEM em
-cada boot. Ela inicia a captura automaticamente e grava um novo ETL com timestamp
-em C:\ProgramData\KeyboardFilterLab.
+cada boot. Ela inicia a captura automaticamente e usa o arquivo fixo
+C:\ProgramData\KeyboardFilterLab\KeyboardFilterLab.etl. Ao iniciar uma nova
+sessao, o arquivo anterior e substituido.
 
 Para interromper manualmente:
 

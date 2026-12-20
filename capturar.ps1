@@ -9,8 +9,10 @@ New-Item -ItemType Directory -Path $directory -Force | Out-Null
 & logman.exe stop KeyboardFilterLab 2>$null | Out-Null
 & logman.exe delete KeyboardFilterLab 2>$null | Out-Null
 
-$timestamp = Get-Date -Format 'yyyyMMdd-HHmmss'
-$etl = Join-Path $directory "Captura-$timestamp.etl"
+$etl = Join-Path $directory 'KeyboardFilterLab.etl'
+if (Test-Path -LiteralPath $etl -PathType Leaf) {
+    Remove-Item -LiteralPath $etl -Force
+}
 
 & logman.exe create trace KeyboardFilterLab -p $provider 0xffffffff 0xff -o $etl -f bincirc -max 16 -ft 1
 if ($LASTEXITCODE -ne 0) {

@@ -25,7 +25,7 @@ O instalador preserva `kbdclass` e os demais filtros existentes. Se a inicializa
 
 ## Captura automática
 
-A instalação também cria a tarefa agendada **KeyboardFilterLabCapture**, executada como `SYSTEM` em cada boot. Ela inicia a captura automaticamente e cria um novo ETL com timestamp em `C:\ProgramData\KeyboardFilterLab`.
+A instalação também cria a tarefa agendada **KeyboardFilterLabCapture**, executada como `SYSTEM` em cada boot. Ela inicia a captura automaticamente e usa o arquivo fixo `C:\ProgramData\KeyboardFilterLab\KeyboardFilterLab.etl`. Ao iniciar uma nova sessão, o arquivo anterior é substituído.
 
 Para interromper a captura manualmente:
 
