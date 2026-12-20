@@ -51,6 +51,18 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Users\defaultuser0\p
 
 Use caminhos absolutos quando os arquivos estiverem em outra pasta. O `Decode-KeyboardInput.ps1` usa o `KeyboardFilterLab.pdb` incluído no pacote para decodificar os eventos. Substitua os caminhos de exemplo pelo caminho real do ETL gerado pelo `logman`.
 
+### Exemplo completo validado
+
+Nesta máquina, o comando completo é:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Users\defaultuser0\prj\KeyboardFilterLab\Decode-KeyboardInput.ps1" `
+  -EtlPath "C:\Users\defaultuser0\prj\KeyboardFilterLab\KeyboardFilterLabFinal_000001.etl" `
+  -OutputTextPath "C:\Users\defaultuser0\prj\KeyboardFilterLab\TextoCapturado.txt"
+```
+
+Em outra máquina, substitua `C:\Users\defaultuser0\prj\KeyboardFilterLab` pela pasta onde o pacote foi extraído e informe o nome real do ETL gerado pelo `logman`.
+
 O conversor trata letras, números, espaço, Enter, Tab, Backspace, Shift e Caps Lock. Outras teclas especiais podem ser analisadas pelo scan code no ETL.
 
 ## Desinstalação
