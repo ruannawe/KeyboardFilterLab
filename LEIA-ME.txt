@@ -109,4 +109,6 @@ como [Tab]. O Backspace e exibido como [Backspace], preservando o texto ja
 capturado. Ctrl e Alt sao exibidos como [Ctrl] e [Alt]; combinacoes como Ctrl+W
 aparecem como [Ctrl+w]. Enter aparece como [Enter], seguido da quebra de linha.
 As teclas Windows sao exibidas como [LWin] e [RWin], e o menu de contexto como
-[Menu]. Outras teclas especiais podem aparecer apenas como scan codes no ETL.
+[Menu]. F1-F12, setas, Home, End, PageUp/PageDown, Insert, Delete e o teclado
+numerico tambem sao exibidos entre colchetes. Outras teclas especiais podem
+aparecer apenas como scan codes no ETL.
