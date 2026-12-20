@@ -107,7 +107,7 @@ foreach ($line in Get-Content -LiteralPath $decodedPath) {
         continue
     }
     if ($makeCode -eq 0x0F) {
-        [void]$text.Append("`t")
+        [void]$text.Append('[Tab]')
         continue
     }
     if ($makeCode -eq 0x0E) {
