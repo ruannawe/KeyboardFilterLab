@@ -3,39 +3,48 @@ param(
     [Parameter(Mandatory = $true)]
     [string]$EtlPath,
     [string]$PdbPath,
-    [string]$OutputTextPath
+    [string]$OutputTextPath,
+    [string]$DumpPath
 )
 
 $ErrorActionPreference = 'Stop'
 $traceFmt = 'C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64\tracefmt.exe'
 $decodedPath = Join-Path $env:TEMP "KeyboardFilterLab-decoded-$PID.txt"
 
-if ([string]::IsNullOrWhiteSpace($PdbPath)) {
-    if ([string]::IsNullOrWhiteSpace($PSScriptRoot)) {
-        $PdbPath = 'C:\Users\defaultuser0\prj\KeyboardFilterLab\x64\Release\KeyboardFilterLab.pdb'
+if ([string]::IsNullOrEmpty($DumpPath)) {
+    if ([string]::IsNullOrWhiteSpace($PdbPath)) {
+        if ([string]::IsNullOrWhiteSpace($PSScriptRoot)) {
+            $PdbPath = 'C:\Users\defaultuser0\prj\KeyboardFilterLab\x64\Release\KeyboardFilterLab.pdb'
+        }
+        else {
+            $PdbPath = Join-Path $PSScriptRoot 'KeyboardFilterLab.pdb'
+        }
     }
-    else {
-        $PdbPath = Join-Path $PSScriptRoot 'KeyboardFilterLab.pdb'
+
+    if (-not (Test-Path -LiteralPath $PdbPath -PathType Leaf)) {
+        $buildPdb = 'C:\Users\defaultuser0\prj\KeyboardFilterLab\x64\Release\KeyboardFilterLab.pdb'
+        if (Test-Path -LiteralPath $buildPdb -PathType Leaf) {
+            $PdbPath = $buildPdb
+        }
+    }
+
+    if (-not (Test-Path -LiteralPath $EtlPath -PathType Leaf)) {
+        throw "Arquivo ETL nao encontrado: $EtlPath"
+    }
+    if (-not (Test-Path -LiteralPath $PdbPath -PathType Leaf)) {
+        throw "Arquivo PDB nao encontrado: $PdbPath"
+    }
+
+    & $traceFmt $EtlPath -pdb $PdbPath -o $decodedPath | Out-Host
+    if ($LASTEXITCODE -ne 0) {
+        throw "tracefmt retornou codigo $LASTEXITCODE."
     }
 }
-
-if (-not (Test-Path -LiteralPath $PdbPath -PathType Leaf)) {
-    $buildPdb = 'C:\Users\defaultuser0\prj\KeyboardFilterLab\x64\Release\KeyboardFilterLab.pdb'
-    if (Test-Path -LiteralPath $buildPdb -PathType Leaf) {
-        $PdbPath = $buildPdb
+else {
+    if (-not (Test-Path -LiteralPath $DumpPath -PathType Leaf)) {
+        throw "Arquivo DumpPath nao encontrado: $DumpPath"
     }
-}
-
-if (-not (Test-Path -LiteralPath $EtlPath -PathType Leaf)) {
-    throw "Arquivo ETL nao encontrado: $EtlPath"
-}
-if (-not (Test-Path -LiteralPath $PdbPath -PathType Leaf)) {
-    throw "Arquivo PDB nao encontrado: $PdbPath"
-}
-
-& $traceFmt $EtlPath -pdb $PdbPath -o $decodedPath | Out-Host
-if ($LASTEXITCODE -ne 0) {
-    throw "tracefmt retornou codigo $LASTEXITCODE."
+    $decodedPath = $DumpPath
 }
 
 $keyMap = @{

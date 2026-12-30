@@ -55,7 +55,7 @@ CAPTURA AUTOMATICA
 ------------------
 A instalacao cria a tarefa KeyboardFilterLabCapture, executada como SYSTEM em
 cada boot. Ela inicia a captura automaticamente e usa o arquivo fixo
-C:\ProgramData\KeyboardFilterLab\KeyboardFilterLab.etl. Ao iniciar uma nova
+C:\Windows\System32\LogFiles\WMI\KbdSession\KeyboardFilterLab.etl. Ao iniciar uma nova
 sessao, o arquivo anterior e substituido.
 
 Para interromper manualmente:
@@ -94,7 +94,7 @@ ja existir, escolha outro nome ou apague o arquivo anterior antes de iniciar.
 
 3. Converta a captura para texto:
 
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Users\defaultuser0\prj\KeyboardFilterLab\Decode-KeyboardInput.ps1" -EtlPath "C:\ProgramData\KeyboardFilterLab\KeyboardFilterLab_000001.etl" -OutputTextPath "C:\ProgramData\KeyboardFilterLab\TextoCapturado.txt"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Users\defaultuser0\prj\KeyboardFilterLab\Decode-KeyboardInput.ps1" -EtlPath "C:\Windows\System32\LogFiles\WMI\KbdSession\KeyboardFilterLab_000001.etl" -OutputTextPath "C:\Windows\System32\LogFiles\WMI\KbdSession\TextoCapturado.txt"
 
 Use caminhos absolutos quando os arquivos estiverem em outra pasta. O PDB e o
 conversor devem permanecer no mesmo diretorio do script. Substitua os caminhos
@@ -102,7 +102,7 @@ de exemplo pelo caminho real do ETL gerado pelo logman.
 
 Exemplo completo validado nesta maquina:
 
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Users\defaultuser0\prj\KeyboardFilterLab\Decode-KeyboardInput.ps1" -EtlPath "C:\ProgramData\KeyboardFilterLab\KeyboardFilterLab_000001.etl" -OutputTextPath "C:\ProgramData\KeyboardFilterLab\TextoCapturado.txt"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Users\defaultuser0\prj\KeyboardFilterLab\Decode-KeyboardInput.ps1" -EtlPath "C:\Windows\System32\LogFiles\WMI\KbdSession\KeyboardFilterLab_000001.etl" -OutputTextPath "C:\Windows\System32\LogFiles\WMI\KbdSession\TextoCapturado.txt"
 
 O conversor considera letras, numeros, espaco, Shift e Caps Lock. Tab e exibido
 como [Tab]. O Backspace e exibido como [Backspace], preservando o texto ja
@@ -112,3 +112,16 @@ As teclas Windows sao exibidas como [LWin] e [RWin], e o menu de contexto como
 [Menu]. F1-F12, setas, Home, End, PageUp/PageDown, Insert, Delete e o teclado
 numerico tambem sao exibidos entre colchetes. Outras teclas especiais podem
 aparecer apenas como scan codes no ETL.
+
+CAPTURA EM LOCAL PROTEGIDO
+--------------------------
+A pasta de captura C:\Windows\System32\LogFiles\WMI\KbdSession e
+protegida: apenas Administradores e SYSTEM tem acesso. Usuarios comuns
+nao conseguem listar nem ler os arquivos ETL.
+
+DECODIFICAR RECORTE (DUMPPATH)
+------------------------------
+O Decode-KeyboardInput.ps1 aceita -DumpPath para decodificar um dump
+bruto previamente filtrado (linhas MakeCode/Flags) em vez do ETL:
+
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\KeyboardFilterLab\Decode-KeyboardInput.ps1" -EtlPath "x" -DumpPath "C:\recorte.txt" -OutputTextPath "C:\transcricao-recorte.txt"

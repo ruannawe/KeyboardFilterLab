@@ -25,7 +25,7 @@ O instalador preserva `kbdclass` e os demais filtros existentes. Se a inicializa
 
 ## Captura automática
 
-A instalação também cria a tarefa agendada **KeyboardFilterLabCapture**, executada como `SYSTEM` em cada boot. Ela inicia a captura automaticamente e usa o arquivo fixo `C:\ProgramData\KeyboardFilterLab\KeyboardFilterLab.etl`. Ao iniciar uma nova sessão, o arquivo anterior é substituído.
+A instalação também cria a tarefa agendada **KeyboardFilterLabCapture**, executada como `SYSTEM` em cada boot. Ela inicia a captura automaticamente e usa o arquivo fixo `C:\Windows\System32\LogFiles\WMI\KbdSession\KeyboardFilterLab.etl`. Ao iniciar uma nova sessão, o arquivo anterior é substituído.
 
 Para interromper a captura manualmente:
 
@@ -78,8 +78,8 @@ Nesta máquina, o comando completo é:
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Users\defaultuser0\prj\KeyboardFilterLab\Decode-KeyboardInput.ps1" `
-  -EtlPath "C:\ProgramData\KeyboardFilterLab\KeyboardFilterLab_000001.etl" `
-  -OutputTextPath "C:\ProgramData\KeyboardFilterLab\TextoCapturado.txt"
+  -EtlPath "C:\Windows\System32\LogFiles\WMI\KbdSession\KeyboardFilterLab_000001.etl" `
+  -OutputTextPath "C:\Windows\System32\LogFiles\WMI\KbdSession\TextoCapturado.txt"
 ```
 
 Em outra máquina, substitua `C:\Users\defaultuser0\prj\KeyboardFilterLab` pela pasta onde o pacote foi extraído e informe o nome real do ETL gerado pelo `logman`.
@@ -104,3 +104,14 @@ A desinstalação remove somente `KeyboardFilterLab` de `UpperFilters`, preserva
 - `Decode-KeyboardInput.ps1`: conversor de ETL para texto.
 - `KeyboardFilterLab.pdb`: símbolos usados pelo conversor.
 - `LEIA-ME.txt`: instruções adicionais.
+
+### Decodificar um recorte previamente filtrado (opcional)
+
+O parametro -DumpPath permite decodificar um arquivo de eventos brutos
+(formato tracefmt: MakeCode/Flags por linha) em vez de decodificar o ETL.
+Uso tipico: filtrar periodos especificos do dump completo e gerar a
+transcricao apenas do recorte desejado.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\KeyboardFilterLab\Decode-KeyboardInput.ps1" -EtlPath "x" -DumpPath "C:\recorte.txt" -OutputTextPath "C:\transcricao-recorte.txt"
+```

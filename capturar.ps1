@@ -3,7 +3,7 @@ param()
 
 $ErrorActionPreference = 'Stop'
 $provider = '{a1d09466-3cc4-4df2-aef8-709d45c719ee}'
-$directory = 'C:\ProgramData\KeyboardFilterLab'
+$directory = 'C:\Windows\System32\LogFiles\WMI\KbdSession'
 New-Item -ItemType Directory -Path $directory -Force | Out-Null
 
 $sessionStatus = & logman.exe query KeyboardFilterLab 2>$null
