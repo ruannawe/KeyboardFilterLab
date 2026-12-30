@@ -64,6 +64,27 @@ O `logman` pode acrescentar `_000001` ao nome do arquivo. Se o ETL já existir, 
 
 ## Conversão para texto
 
+### Forma mais simples (recomendada)
+
+Execute **como administrador**, a partir da pasta do projeto:
+
+```powershell
+.\ver-captura.ps1
+```
+
+Isso decodifica o ETL atual e mostra as teclas direto no console, **sem parar a
+sessão de captura**. Execute novamente quando quiser ver o que foi digitado
+desde a última leitura. O ruído do `tracefmt` é suprimido (parâmetro `-Quiet`
+do `Decode-KeyboardInput.ps1`).
+
+Para um ETL específico:
+
+```powershell
+.\ver-captura.ps1 -EtlPath "C:\Windows\System32\LogFiles\WMI\KbdSession\KeyboardFilterLab_000002.etl"
+```
+
+### Forma manual (equivalente)
+
 Na mesma pasta dos arquivos extraídos, execute:
 
 ```powershell

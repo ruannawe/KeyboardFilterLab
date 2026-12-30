@@ -4,7 +4,8 @@ param(
     [string]$EtlPath,
     [string]$PdbPath,
     [string]$OutputTextPath,
-    [string]$DumpPath
+    [string]$DumpPath,
+    [switch]$Quiet
 )
 
 $ErrorActionPreference = 'Stop'
@@ -35,7 +36,12 @@ if ([string]::IsNullOrEmpty($DumpPath)) {
         throw "Arquivo PDB nao encontrado: $PdbPath"
     }
 
-    & $traceFmt $EtlPath -pdb $PdbPath -o $decodedPath | Out-Host
+    if ($Quiet) {
+        & $traceFmt $EtlPath -pdb $PdbPath -o $decodedPath *> $null
+    }
+    else {
+        & $traceFmt $EtlPath -pdb $PdbPath -o $decodedPath | Out-Host
+    }
     if ($LASTEXITCODE -ne 0) {
         throw "tracefmt retornou codigo $LASTEXITCODE."
     }
@@ -169,7 +175,9 @@ foreach ($line in Get-Content -LiteralPath $decodedPath) {
 $result = $text.ToString()
 if ($OutputTextPath) {
     $result | Set-Content -LiteralPath $OutputTextPath -Encoding Unicode
-    Write-Output "Texto salvo em: $OutputTextPath"
+    if (-not $Quiet) {
+        Write-Output "Texto salvo em: $OutputTextPath"
+    }
 }
 else {
     Write-Output $result
